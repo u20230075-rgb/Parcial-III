@@ -1,0 +1,306 @@
+body{
+  margin:0;
+  background:#000;
+  color:white;
+  font-family: Arial, sans-serif;
+  overflow-x:hidden;
+}
+
+/* NAV */
+.nav-bar{
+  position:fixed;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:20px 40px;
+  z-index:10;
+  .navbar {
+  position: relative;
+  padding: 15px;
+  background: #0a0a0a;
+  color: white;
+}
+
+/* botón hamburguesa */
+.menu-toggle {
+  font-size: 28px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+/* menú oculto */
+.menu {
+  position: absolute;
+  top: 40px;
+  right: 0px;
+  background: rgba(0,0,0,0.9);
+  padding: 15px;
+  border-radius: 10px;
+
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+
+  box-shadow: 0 0 20px rgba(255,0,0,0.3);
+}
+
+/* links */
+.menu a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: red;
+}
+
+/* cuando está activo */
+.menu.active {
+  display: flex;
+}
+}
+
+.logo{
+  letter-spacing:4px;
+  font-weight:bold;
+}
+
+.menu{
+  font-size:24px;
+}
+
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 8%;
+}
+
+.hero-left h1{
+  font-size:4rem;
+  font-weight:800;
+}
+
+.hero-left p{
+  opacity:0.7;
+  max-width:400px;
+}
+.hero-right{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+
+.car-glow-wrapper{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* resplandor rojo */
+.red-glow{
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle, rgba(255,0,0,0.5), transparent 60%);
+  filter: blur(40px);
+  z-index:0;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* carro encima del glow */
+.car{
+  width:700px;
+  z-index:2;
+  filter: drop-shadow(0 30px 50px rgba(255,0,0,0.3));
+}
+
+/* animación suave del glow */
+@keyframes pulse{
+  0%{
+    transform:scale(0.9);
+    opacity:0.6;
+  }
+  50%{
+    transform:scale(1.1);
+    opacity:1;
+  }
+  100%{
+    transform:scale(0.9);
+    opacity:0.6;
+  }
+}
+
+.btn {
+  background: #e10600;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(225, 6, 0, 0.5);
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(225, 6, 0, 0.8);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.galeria {
+  padding: 80px 20px;
+  background: #0a0a0a;
+  color: white;
+  text-align: center;
+}
+
+.galeria-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.car-card {
+  width: 250px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: aparecer 0.8s forwards;
+}
+
+.car-card img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* hover tipo showroom */
+.car-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+}
+
+/* animación entrada */
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.car-card:nth-child(1) { animation-delay: 0.1s; }
+.car-card:nth-child(2) { animation-delay: 0.3s; }
+.car-card:nth-child(3) { animation-delay: 0.5s; }
+
+#modelos {
+  padding-top: 160px;
+  scroll-margin-top: 200px;
+}
+
+.carousel-section {
+  padding: 140px 20px 80px;
+  background: #0a0a0a;
+  color: white;
+  text-align: center;
+}
+
+.carousel {
+  width: 80%;
+  margin: auto;
+  overflow: hidden;
+  margin-top: 40px;
+}
+
+.track {
+  display: flex;
+  transition: transform 0.8s ease;
+}
+
+.slide {
+  min-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide img {
+  width: 55%;
+  border-radius: 20px;
+  opacity: 0.4;
+  transform: scale(0.95);
+  transition: all 0.6s ease;
+}
+
+
+.slide.active img {
+  opacity: 1;
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.9));
+}
+#modelos {
+  scroll-margin-top: 5px;
+}
+.contact-section {
+  padding: 100px 20px;
+  background: #0a0a0a;
+  color: white;
+  text-align: center;
+}
+
+.contact-section h2 {
+  margin-bottom: 10px;
+}
+
+.contact-section p {
+  color: #aaa;
+  margin-bottom: 40px;
+}
+
+/* formulario */
+.contact-form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background: #1a1a1a;
+  color: white;
+}
+
+/* botón */
+.contact-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: red;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.contact-form button:hover {
+  background: darkred;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255,0,0,0.6);
+}
